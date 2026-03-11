@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Menu | Green Hut - Food Cabin</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#10b981', 
+                        secondary: '#047857', 
+                        dark: '#111827',
+                        light: '#f9fafb',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50 antialiased text-gray-800">
+    
+    <div id="loader">
+        <div class="relative flex flex-col items-center max-w-sm mx-auto p-6 rounded-3xl bg-dark/50 backdrop-blur-md border border-white/10 shadow-2xl">
+            <!-- Animated Logo -->
+            <div class="w-24 h-24 sm:w-32 sm:h-32 mb-8 relative">
+                <div class="absolute inset-0 bg-primary rounded-full animate-ping opacity-20"></div>
+                <div class="absolute inset-0 bg-gradient-to-tr from-primary to-emerald-300 rounded-full animate-pulse blur-xl opacity-40"></div>
+                <!-- Bouncing logo -->
+                <img src="images/logo.png" alt="Green Hut" class="w-full h-full object-contain relative z-10 animate-bounce cursor-pointer hover:scale-110 transition-transform drop-shadow-[0_0_15px_rgba(16,185,129,0.5)]">
+            </div>
+            
+            <!-- Animated Text -->
+            <h2 class="text-3xl sm:text-4xl font-display font-bold text-white tracking-widest overflow-hidden whitespace-nowrap border-r-4 border-primary pr-2 animate-typing">
+                GREEN HUT
+            </h2>
+            <p class="text-primary mt-3 text-sm tracking-[0.2em] font-medium uppercase animate-fadeUp opacity-0" style="animation-delay: 1.2s; animation-fill-mode: forwards;">
+                Food Cabin
+            </p>
+            
+            <!-- Loading Progress Bar -->
+            <div class="w-48 h-1 bg-gray-800 rounded-full mt-8 overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-primary to-emerald-300 rounded-full animate-loadingBar"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Menu Header -->
+    <header class="bg-dark text-white pt-24 pb-16 px-4 text-center relative overflow-hidden">
+        <div class="absolute inset-0 opacity-20">
+            <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" alt="Menu bg" class="w-full h-full object-cover">
+        </div>
+        <div class="relative z-10 max-w-3xl mx-auto flex flex-col items-center" data-aos="zoom-in" data-aos-duration="1000">
+            <h1 class="text-4xl sm:text-5xl font-display font-bold mb-4 break-words text-center"><span data-i18n="menu.title1">Our </span><span class="text-primary italic" data-i18n="menu.title2">Menu</span></h1>
+            <p class="text-gray-300 text-base sm:text-lg text-center" data-i18n="menu.desc">Freshly prepared, authentic dishes.</p>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <!-- Filters -->
+        <div class="flex flex-wrap gap-2 justify-center mb-12" id="category-filters" data-aos="fade-up" data-aos-duration="800">
+            <button onclick="renderMenu('All')" class="filter-btn active px-6 py-2 rounded-full font-medium transition-colors bg-primary text-white shadow-sm hover:shadow-md" data-cat="All">All Items</button>
+            <button onclick="renderMenu('Rice and Curry')" class="filter-btn px-6 py-2 rounded-full font-medium transition-colors bg-white text-gray-600 border border-gray-200 hover:border-primary hover:text-primary" data-cat="Rice and Curry">Rice & Curry</button>
+            <!-- Injected via JS -->
+        </div>
+
+        <!-- Menu Grid -->
+        <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+            <!-- Items injected via JS -->
+        </div>
+    </main>
+
+    <script src="js/store.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const cakeCats = ["Birthday Cakes", "Other Cakes", "Sweets", "Awurudu Kewili"];
+            const categories = window.store.getCategories().filter(c => c !== 'Rice and Curry' && !cakeCats.includes(c)); 
+            const filtersContainer = document.getElementById('category-filters');
+            
+            categories.forEach(cat => {
+                filtersContainer.innerHTML += `
+                    <button onclick="renderMenu('${cat}')" class="filter-btn px-6 py-2 rounded-full font-medium transition-all duration-300 bg-white text-gray-600 border border-gray-200 hover:border-primary hover:text-primary hover:shadow-md transform hover:-translate-y-1" data-cat="${cat}">${cat}</button>
+                `;
+            });
+
+            // Parse URL parameters for category filtering
+            const urlParams = new URLSearchParams(window.location.search);
+            const initialCat = urlParams.get('cat') || 'All';
+            renderMenu(initialCat);
+        });
+
+        function renderMenu(category) {
+            // Update active state of buttons
+            document.querySelectorAll('#category-filters .filter-btn').forEach(btn => {
+                if(btn.getAttribute('data-cat') === category) {
+                    btn.classList.add('bg-primary', 'text-white', 'shadow-primary/40', 'shadow-lg', 'transform', '-translate-y-1');
+                    btn.classList.remove('bg-white', 'text-gray-600', 'border', 'border-gray-200', 'hover:border-primary', 'hover:text-primary', 'hover:shadow-md', 'transform', 'hover:-translate-y-1');
+                } else {
+                    btn.classList.remove('bg-primary', 'text-white', 'shadow-primary/40', 'shadow-lg', 'transform', '-translate-y-1');
+                    btn.classList.add('bg-white', 'text-gray-600', 'border', 'border-gray-200', 'hover:border-primary', 'hover:text-primary', 'hover:shadow-md', 'transform', 'hover:-translate-y-1');
+                }
+            });
+
+            const grid = document.getElementById('menu-grid');
+            const cakeCats = ["Birthday Cakes", "Other Cakes", "Sweets", "Awurudu Kewili"];
+            let items = window.store.getItems().filter(item => !cakeCats.includes(item.category));
+            let rcData = window.store.getRiceAndCurry();
+            
+            // Check global shop status
+            let rcAllowRequest = rcData.allowRequest !== false;
+            
+            if (!window.store.getShopStatus()) {
+                items.forEach(i => { i.available = false; i.allowRequest = false; });
+                rcData.available = false;
+                rcAllowRequest = false;
+            }
+
+            let html = '';
+
+            if (category === 'All' || category === 'Rice and Curry') {
+                if (rcData.available) {
+                    html += generateCardHTML({
+                        id: 'rc_special',
+                        name: 'Special Rice & Curry',
+                        category: 'Rice and Curry',
+                        price: rcData.price,
+                        image: rcData.image,
+                        available: true,
+                        allowRequest: rcAllowRequest,
+                        desc: rcData.menuDescription
+                    });
+                } else {
+                    html += generateCardHTML({
+                        id: 'rc_special',
+                        name: 'Special Rice & Curry',
+                        category: 'Rice and Curry',
+                        price: rcData.price,
+                        image: rcData.image || 'https://images.unsplash.com/photo-1642823678007-427c3da42a19?auto=format&fit=crop&w=600&q=80',
+                        available: false,
+                        allowRequest: rcAllowRequest
+                    });
+                }
+            }
+
+            if (category !== 'All') {
+                items = items.filter(item => item.category === category);
+            }
+
+            items.forEach((item, index) => {
+                html += generateCardHTML(item, index);
+            });
+
+            if (html === '') {
+                html = `
+                    <div class="col-span-full py-20 text-center text-gray-400">
+                        <svg class="mx-auto h-12 w-12 mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" /></svg>
+                        <p class="text-xl font-display">No items found in this category.</p>
+                    </div>
+                `;
+            }
+
+            grid.innerHTML = html;
+            
+            // Re-initialize AOS for newly added DOM elements
+            setTimeout(() => {
+                if(window.AOS) AOS.refresh();
+            }, 50);
+        }
+
+        function generateCardHTML(item, index = 0) {
+            const delay = index * 50;
+            const allowReq = item.allowRequest !== false;
+            const badge = item.available ? 
+                '' : 
+                `<div class="absolute top-4 right-4 bg-gray-800 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide z-10 shadow-md">${t('item.unavailable')}</div>`;
+            
+            const btnClass = item.available ?
+                'bg-primary hover:bg-secondary text-white btn-add-animated shadow-md hover:shadow-xl' :
+                (allowReq ? 'bg-yellow-500 hover:bg-yellow-600 text-white shadow-md hover:shadow-xl' : 'bg-gray-200 text-gray-400 cursor-not-allowed');
+                
+            const onclick = item.available ? `onclick="addToCartWithToast('${item.id}', '${item.name.replace(/'/g, "\\'")}', ${item.price}, '${item.image}')"` :
+                            (allowReq ? `onclick="addToCartWithToast('${item.id}', '${item.name.replace(/'/g, "\\'")}', ${item.price}, '${item.image}', null, true)"` : 'disabled');
+
+            const buttonText = item.available ? t('item.add') : 
+                               (allowReq ? (t('item.request') || 'Request') : t('item.unavailable'));
+            const btnIcon = (item.available || allowReq) ? '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>' : '';
+
+            let actionArea = '';
+            if (item.hasPortions) {
+                // Use new modal via openPortionModal function
+                actionArea = `
+                    <div class="flex items-center gap-1 w-full mt-2">
+                        <button ${allowReq || item.available ? `onclick="openPortionModal('${item.id}', '${item.name.replace(/'/g, "\\'")}', ${item.price}, ${item.halfPrice}, '${item.image}', 'Full', 'Half', ${!item.available})"` : 'disabled'} class="w-full px-3 py-2.5 rounded-xl font-display font-black tracking-widest uppercase transition-all duration-300 text-xs flex justify-center items-center gap-2 ${btnClass}">
+                            <svg class="w-4 h-4 hidden sm:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
+                            ${item.available ? t('item.select_size') : (allowReq ? (t('item.request') || 'Request') : t('item.unavailable'))}
+                        </button>
+                    </div>
+                `;
+            } else {
+                actionArea = `
+                    <div class="w-full flex items-center justify-between mt-2">
+                        <span class="text-xl font-bold text-primary">${t('word.rs')} ${item.price}</span>
+                        <button ${onclick} class="px-4 py-2.5 rounded-xl font-display font-black tracking-widest uppercase transition-all duration-300 text-xs flex justify-center items-center gap-2 ${btnClass} min-w-[max-content]">
+                            ${btnIcon}
+                            ${buttonText}
+                        </button>
+                    </div>
+                `;
+            }
+
+            return `
+                <div data-aos="fade-up" data-aos-delay="${index * 50 % 300}" class="bg-white rounded-2xl overflow-hidden shadow-sm transition-all duration-300 group border border-gray-100 flex flex-col relative hover-lift">
+                    ${badge}
+                    <div class="h-48 overflow-hidden relative shrink-0">
+                        <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500 ${!item.available ? 'grayscale opacity-70' : ''}">
+                    </div>
+                    <div class="p-4 sm:p-5 flex-1 flex flex-col">
+                        <div class="text-[10px] sm:text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">${item.category}</div>
+                        <h3 class="text-lg sm:text-xl font-display font-bold text-gray-800 mb-1 sm:mb-2 line-clamp-1" title="${item.name}">${item.name}</h3>
+                        ${item.desc ? `<p class="text-xs sm:text-sm text-gray-500 mb-2 sm:mb-4 line-clamp-2">${item.desc}</p>` : ''}
+                        
+                        <div class="mt-auto pt-3 sm:pt-4 border-t border-gray-50">
+                            ${actionArea}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+    </script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>AOS.init({ once: true, offset: 50, duration: 500 });</script>
+</body>
+</html>

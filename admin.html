@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Green Hut</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#10b981', 
+                        dark: '#111827',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100 antialiased pt-24 pb-12">
+    
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="flex flex-col sm:flex-row items-center sm:items-start sm:justify-between mb-8 gap-4 text-center sm:text-left">
+            <h1 class="text-3xl sm:text-4xl font-display font-bold text-gray-900 break-words w-full">Admin <span class="text-primary">Dashboard</span></h1>
+            <a href="index.html" class="px-4 py-2 bg-white text-gray-700 rounded-lg shadow-sm border hover:bg-gray-50 flex items-center justify-center gap-2 shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                Back to Site
+            </a>
+        </div>
+
+        <div id="save-msg" class="hidden bg-green-100 text-green-800 p-4 rounded-xl mb-6 shadow-sm flex items-center gap-3">
+            <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+            <span class="font-bold">Changes saved successfully!</span> Updates are now live on the site.
+        </div>
+
+        <div class="space-y-8">
+            <!-- Category Management Section -->
+            <section class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden" data-aos="fade-up">
+                <div class="bg-dark p-6 text-white pb-6 border-b border-gray-800">
+                    <h2 class="text-2xl font-display font-bold">Category Management</h2>
+                    <p class="text-gray-400 text-sm mt-1">Add new categories to group your food items.</p>
+                </div>
+                
+                <div class="p-6 bg-gray-50/50">
+                    <div class="flex gap-4 flex-col sm:flex-row items-end">
+                        <div class="flex-1 w-full">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">New Category Name</label>
+                            <input type="text" id="new-category-name" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-primary outline-none transition-all focus:bg-white" placeholder="e.g. Seafood, Desserts...">
+                        </div>
+                        <button type="button" onclick="addNewCategory()" class="w-full sm:w-auto bg-primary hover:bg-secondary text-white font-bold py-3 px-6 rounded-xl shadow-[0_4px_14px_0_rgba(16,185,129,0.39)] hover:shadow-[0_6px_20px_rgba(16,185,129,0.23)] transition-all flex items-center justify-center gap-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
+                            Add Category
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Store Main Status Section -->
+            <section class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6" data-aos="fade-up" data-aos-delay="50">
+                <div class="bg-gray-800 p-6 text-white flex items-center justify-between rounded-2xl shadow-sm border border-gray-700 h-full">
+                    <div>
+                        <h2 class="text-2xl font-display font-bold">Shop Status</h2>
+                        <p class="text-gray-400 text-sm mt-1">Open/close whole store.</p>
+                    </div>
+                    <label class="flex items-center cursor-pointer shrink-0">
+                        <div class="relative">
+                            <input type="checkbox" id="shop-open-toggle" class="sr-only">
+                            <div class="block bg-gray-600 w-14 h-8 rounded-full transition-colors" id="shop-toggle-bg"></div>
+                            <div class="dot absolute left-1 top-1 bg-white w-6 h-6 rounded-full transition-transform" id="shop-toggle-dot"></div>
+                        </div>
+                        <span class="ml-3 text-sm font-medium w-12" id="shop-status-text">Open</span>
+                    </label>
+                </div>
+
+                <div class="bg-indigo-900 p-6 text-white flex items-center justify-between rounded-2xl shadow-sm border border-indigo-800 h-full">
+                    <div>
+                        <h2 class="text-2xl font-display font-bold">Delivery</h2>
+                        <p class="text-indigo-300 text-sm mt-1">Enable/disable delivery option.</p>
+                    </div>
+                    <label class="flex items-center cursor-pointer shrink-0">
+                        <div class="relative">
+                            <input type="checkbox" id="delivery-toggle" class="sr-only">
+                            <div class="block bg-indigo-700 w-14 h-8 rounded-full transition-colors" id="delivery-toggle-bg"></div>
+                            <div class="dot absolute left-1 top-1 bg-white w-6 h-6 rounded-full transition-transform" id="delivery-toggle-dot"></div>
+                        </div>
+                        <span class="ml-3 text-sm font-medium w-16" id="delivery-status-text">Available</span>
+                    </label>
+                </div>
+            </section>
+
+            <!-- Rice and Curry Section -->
+            <section class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden" data-aos="fade-up" data-aos-delay="100">
+                <div class="bg-dark p-6 text-white flex sm:flex-row flex-col items-start sm:items-center justify-between gap-4">
+                    <h2 class="text-2xl font-display font-bold">Today's Rice & Curry Special</h2>
+                    <div class="flex flex-col gap-2">
+                        <label class="flex items-center cursor-pointer">
+                            <div class="relative">
+                                <input type="checkbox" id="rc-available" class="sr-only">
+                                <div class="block bg-gray-600 w-14 h-8 rounded-full transition-colors" id="rc-toggle-bg"></div>
+                                <div class="dot absolute left-1 top-1 bg-white w-6 h-6 rounded-full transition-transform" id="rc-toggle-dot"></div>
+                            </div>
+                            <span class="ml-3 text-sm font-medium">Available</span>
+                        </label>
+                        <label class="flex items-center cursor-pointer mt-1">
+                            <div class="relative">
+                                <input type="checkbox" id="rc-allow-request" class="sr-only" checked>
+                                <div class="block bg-primary w-10 h-6 rounded-full transition-colors" id="rc-req-toggle-bg"></div>
+                                <div class="dot absolute left-1 top-1 bg-white w-4 h-4 rounded-full transition-transform translate-x-[100%]" id="rc-req-toggle-dot"></div>
+                            </div>
+                            <span class="ml-3 text-xs font-medium text-gray-300">Allow Request on Sold Out</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <form id="rc-form" class="p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Menu Description</label>
+                            <textarea id="rc-desc" rows="4" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-primary focus:border-primary transition-colors outline-none"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Price (Rs.)</label>
+                            <input type="number" id="rc-price" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-primary focus:border-primary transition-colors outline-none">
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Upload Photo</label>
+                            <div class="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-xl overflow-hidden relative group hover:border-primary transition-colors cursor-pointer" onclick="document.getElementById('rc-image-upload').click()">
+                                <input id="rc-image-upload" type="file" class="hidden" accept="image/*">
+                                
+                                <img id="rc-preview" class="absolute inset-0 w-full h-full object-cover hidden z-10" />
+                                
+                                <div class="space-y-1 text-center relative z-20 bg-white/80 p-4 rounded-lg backdrop-blur-sm group-hover:bg-white transition-colors">
+                                    <svg class="mx-auto h-12 w-12 text-gray-400 group-hover:text-primary" stroke="currentColor" fill="none" viewBox="0 0 48 48" aria-hidden="true">
+                                        <path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+                                    <div class="flex text-sm text-gray-600 justify-center">
+                                        <span class="font-medium text-primary hover:text-secondary focus-within:outline-none focus-within:ring-2 focus-within:ring-offset-2 focus-within:ring-primary">
+                                            Upload a file
+                                        </span>
+                                    </div>
+                                    <p class="text-xs text-gray-500">PNG, JPG, GIF up to 5MB</p>
+                                </div>
+                            </div>
+                        </div>
+                        <input type="hidden" id="rc-image-data">
+                    </div>
+                    
+                    <div class="col-span-full pt-4 border-t">
+                        <button type="button" onclick="saveRiceAndCurry()" class="w-full bg-primary hover:bg-secondary text-white font-bold py-4 rounded-xl shadow-sm transition-all text-lg">
+                            Save Daily Menu
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Regular Menu Availability Section -->
+            <section class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden" data-aos="fade-up" data-aos-delay="200">
+                <div class="bg-dark p-6 text-white pb-6 border-b border-gray-800 flex justify-between items-center sm:flex-row flex-col gap-4 text-center sm:text-left">
+                    <div>
+                        <h2 class="text-2xl font-display font-bold">Menu Management</h2>
+                        <p class="text-gray-400 text-sm mt-1">Toggle availability, edit prices, or add new items.</p>
+                    </div>
+                    <button onclick="openItemModal()" class="bg-primary hover:bg-secondary text-white px-5 py-2.5 rounded-xl font-bold flex items-center justify-center gap-2 transition-colors shrink-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                        Add New Item
+                    </button>
+                </div>
+                
+                <div class="p-6">
+                    <div id="availability-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <!-- Add/Edit Item Modal -->
+    <div id="item-modal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50 p-4 relative">
+        <div class="bg-white rounded-2xl p-6 w-full max-w-md shadow-2xl transform transition-all max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-6">
+                <h3 id="modal-title" class="text-2xl font-display font-bold text-gray-900">Add New Item</h3>
+                <button onclick="closeItemModal()" class="text-gray-400 hover:text-red-500 transition-colors p-1">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            <form id="item-form" class="space-y-4">
+                <input type="hidden" id="item-id">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Item Name</label>
+                    <input type="text" id="item-name" required class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-primary outline-none transition-all">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Category</label>
+                    <select id="item-category" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-primary outline-none transition-all">
+                        <!-- Populated dynamically -->
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Description / Details (Optional)</label>
+                    <textarea id="item-desc" rows="3" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-primary outline-none transition-all" placeholder="Enter special details or description..."></textarea>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">New Price / Full Price (Rs.)</label>
+                        <input type="number" id="item-price" required min="0" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-primary outline-none transition-all">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Old Price (Rs.) <span class="text-xs text-gray-400 font-normal">- Optional</span></label>
+                        <input type="number" id="item-old-price" min="0" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-primary outline-none transition-all" placeholder="e.g. 1500">
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="flex items-center gap-3 py-2">
+                        <input type="checkbox" id="item-has-portions" class="w-5 h-5 text-primary rounded border-gray-300 focus:ring-primary" onchange="document.getElementById('half-price-container').classList.toggle('hidden', !this.checked)">
+                        <label for="item-has-portions" class="text-sm font-medium text-gray-700">Has Full/Half Portions</label>
+                    </div>
+                    <div id="half-price-container" class="hidden">
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Half Price (Rs.)</label>
+                        <input type="number" id="item-half-price" min="0" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-primary outline-none transition-all">
+                    </div>
+                </div>
+                <div class="flex items-center gap-3 py-2">
+                    <input type="checkbox" id="item-special" class="w-5 h-5 text-primary rounded border-gray-300 focus:ring-primary">
+                    <label for="item-special" class="text-sm font-medium text-gray-700">Display as a Special Offer on the Home Page</label>
+                </div>
+                <div class="flex items-center gap-3 py-1">
+                    <input type="checkbox" id="item-allow-request" class="w-5 h-5 text-primary rounded border-gray-300 focus:ring-primary" checked>
+                    <label for="item-allow-request" class="text-sm font-medium text-gray-700">Allow Request when Sold Out</label>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Image Photo</label>
+                    <div class="mt-1 flex items-center gap-4 border p-3 rounded-xl bg-gray-50 border-gray-200">
+                        <img id="item-preview" class="w-16 h-16 rounded-lg object-cover bg-white shadow-sm hidden border">
+                        <div class="flex-1">
+                            <button type="button" onclick="document.getElementById('item-image-upload').click()" class="w-full px-4 py-2 bg-white border border-gray-300 hover:border-primary hover:text-primary text-gray-700 rounded-lg text-sm font-medium transition-colors shadow-sm">
+                                Choose Photo
+                            </button>
+                        </div>
+                        <input id="item-image-upload" type="file" class="hidden" accept="image/*">
+                        <input type="hidden" id="item-image-data">
+                    </div>
+                </div>
+                <div class="pt-4 border-t mt-6">
+                    <button type="button" onclick="saveItem()" class="w-full bg-primary hover:bg-secondary text-white font-bold py-3.5 rounded-xl shadow-[0_4px_14px_0_rgba(16,185,129,0.39)] hover:shadow-[0_6px_20px_rgba(16,185,129,0.23)] transition-all">
+                        Save Item
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- No Common Navbar here. This is purely for Admin functionality. -->
+    
+    <!-- Password Overlay -->
+    <div id="admin-login-overlay" class="fixed inset-0 bg-dark z-[200] flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl p-8 w-full max-w-sm shadow-2xl text-center">
+            <div class="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-6 text-primary">
+                <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+            </div>
+            <h2 class="text-3xl font-display font-bold text-gray-900 mb-2">Admin Access</h2>
+            <p class="text-gray-500 mb-8 text-sm">Please enter the admin password to continue.</p>
+            
+            <form id="admin-login-form" autocomplete="off">
+                <input type="password" id="admin-password" class="w-full px-5 py-4 rounded-xl border-2 border-gray-200 focus:ring-0 focus:border-primary outline-none transition-all text-center text-xl tracking-widest mb-4" placeholder="••••••••" required>
+                <div id="login-error" class="text-red-500 text-sm font-bold mb-4 hidden">Incorrect password. Cannot access.</div>
+                <button type="submit" class="w-full bg-primary hover:bg-secondary text-white font-bold py-4 rounded-xl shadow-lg hover:shadow-xl transition-all text-lg flex justify-center items-center gap-2">
+                    Unlock Dashboard
+                </button>
+            </form>
+            <a href="index.html" class="block mt-6 text-gray-400 hover:text-gray-600 font-medium text-sm">Return to Website</a>
+        </div>
+    </div>
+
+    <script src="js/store.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            checkAdminAuth();
+        });
+
+        function checkAdminAuth() {
+            // Very simple frontend protection using sessionStorage
+            const isAuth = sessionStorage.getItem('greenhut_admin_auth');
+            const overlay = document.getElementById('admin-login-overlay');
+            const form = document.getElementById('admin-login-form');
+            const pwdInput = document.getElementById('admin-password');
+            const errorMsg = document.getElementById('login-error');
+            
+            if (isAuth === 'true') {
+                overlay.style.display = 'none';
+                initAdmin();
+            } else {
+                overlay.style.display = 'flex';
+                pwdInput.focus();
+                
+                form.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    // Hardcoded admin password for pure static site.
+                    // For a real production app, you need a backend server.
+                    if (pwdInput.value === 'greenhut123') { 
+                        sessionStorage.setItem('greenhut_admin_auth', 'true');
+                        overlay.style.display = 'none';
+                        initAdmin();
+                    } else {
+                        errorMsg.classList.remove('hidden');
+                        pwdInput.value = '';
+                        pwdInput.focus();
+                    }
+                });
+            }
+        }
+
+        function initAdmin() {
+            // 0. Setup Shop Status Toggle
+            const shopToggle = document.getElementById('shop-open-toggle');
+            const shopStatusText = document.getElementById('shop-status-text');
+            const isShopOpen = window.store.getShopStatus();
+            
+            shopToggle.checked = isShopOpen;
+            updateToggleUI(shopToggle, 'shop-toggle-bg', 'shop-toggle-dot');
+            if(isShopOpen) shopStatusText.textContent = "Open";
+            else shopStatusText.textContent = "Closed";
+            
+            shopToggle.addEventListener('change', () => {
+                updateToggleUI(shopToggle, 'shop-toggle-bg', 'shop-toggle-dot');
+                if(shopToggle.checked) {
+                    shopStatusText.textContent = "Open";
+                } else {
+                    shopStatusText.textContent = "Closed";
+                }
+                window.store.setShopStatus(shopToggle.checked);
+                showSaveMessage();
+            });
+
+            // 0.5 Setup Delivery Status Toggle
+            const deliveryToggle = document.getElementById('delivery-toggle');
+            const deliveryStatusText = document.getElementById('delivery-status-text');
+            const isDeliveryOpen = window.store.getDeliveryStatus();
+            
+            deliveryToggle.checked = isDeliveryOpen;
+            updateToggleUI(deliveryToggle, 'delivery-toggle-bg', 'delivery-toggle-dot');
+            if(isDeliveryOpen) deliveryStatusText.textContent = "Available";
+            else deliveryStatusText.textContent = "Disabled";
+            
+            deliveryToggle.addEventListener('change', () => {
+                updateToggleUI(deliveryToggle, 'delivery-toggle-bg', 'delivery-toggle-dot');
+                if(deliveryToggle.checked) {
+                    deliveryStatusText.textContent = "Available";
+                } else {
+                    deliveryStatusText.textContent = "Disabled";
+                }
+                window.store.setDeliveryStatus(deliveryToggle.checked);
+                showSaveMessage();
+            });
+
+            // 1. Setup Rice & Curry
+            const rcData = window.store.getRiceAndCurry();
+            
+            document.getElementById('rc-desc').value = rcData.menuDescription || '';
+            document.getElementById('rc-price').value = rcData.price || '';
+            document.getElementById('rc-image-data').value = rcData.image || '';
+            
+            if(rcData.image) {
+                const preview = document.getElementById('rc-preview');
+                preview.src = rcData.image;
+                preview.classList.remove('hidden');
+            }
+
+            const rcToggle = document.getElementById('rc-available');
+            rcToggle.checked = rcData.available;
+            updateToggleUI(rcToggle, 'rc-toggle-bg', 'rc-toggle-dot');
+            
+            rcToggle.addEventListener('change', () => {
+                updateToggleUI(rcToggle, 'rc-toggle-bg', 'rc-toggle-dot');
+            });
+
+            const rcAllowReqToggle = document.getElementById('rc-allow-request');
+            rcAllowReqToggle.checked = rcData.allowRequest !== false;
+            updateToggleUI(rcAllowReqToggle, 'rc-req-toggle-bg', 'rc-req-toggle-dot');
+            rcAllowReqToggle.addEventListener('change', () => {
+                updateToggleUI(rcAllowReqToggle, 'rc-req-toggle-bg', 'rc-req-toggle-dot');
+            });
+
+            // Handle Image Upload
+            const imageUpload = document.getElementById('rc-image-upload');
+            imageUpload.addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(event) {
+                        const base64Str = event.target.result;
+                        document.getElementById('rc-image-data').value = base64Str;
+                        const preview = document.getElementById('rc-preview');
+                        preview.src = base64Str;
+                        preview.classList.remove('hidden');
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+
+            // 2. Setup Category Availability
+            const items = window.store.getItems();
+            const grid = document.getElementById('availability-grid');
+            
+            let currentCat = '';
+            let html = '';
+
+            // Group by category to display nicely
+            const grouped = items.reduce((acc, item) => {
+                if(!acc[item.category]) acc[item.category] = [];
+                acc[item.category].push(item);
+                return acc;
+            }, {});
+
+            for (const [cat, itemsInCat] of Object.entries(grouped)) {
+                html += `
+                    <div class="col-span-full mt-6 mb-2">
+                        <h3 class="font-display font-bold text-lg text-gray-800 border-b pb-2">${cat}</h3>
+                    </div>
+                `;
+
+                itemsInCat.forEach(item => {
+                    html += `
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between p-4 rounded-xl border gap-4 ${item.available ? 'border-primary bg-green-50' : 'border-gray-200 bg-gray-50'}" id="card-${item.id}">
+                            <div class="flex items-center gap-4">
+                                <img src="${item.image}" alt="" class="w-12 h-12 rounded-lg object-cover grayscale-0 ${!item.available ? 'grayscale opacity-50' : ''}" id="img-${item.id}">
+                                <div>
+                                    <div class="font-bold text-gray-900">${item.name}</div>
+                                    <div class="text-sm text-gray-500 flex items-center gap-2">
+                                        Rs. ${item.price} 
+                                        <button onclick="openItemModal('${item.id}')" class="text-primary hover:text-secondary font-medium hover:underline text-xs bg-primary/10 px-2 py-0.5 rounded-md">Edit</button>
+                                        <button onclick="deleteItemAction('${item.id}')" class="text-red-500 hover:text-red-700 font-medium hover:underline text-xs bg-red-50 px-2 py-0.5 rounded-md">Delete</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <label class="flex items-center cursor-pointer">
+                                <div class="relative">
+                                    <input type="checkbox" id="toggle-${item.id}" class="sr-only" ${item.available ? 'checked' : ''} onchange="toggleItemAvailability('${item.id}', this)">
+                                    <div class="block bg-gray-300 w-10 h-6 rounded-full transition-colors toggle-bg" id="bg-${item.id}"></div>
+                                    <div class="dot absolute left-1 top-1 bg-white w-4 h-4 rounded-full transition-transform toggle-dot" id="dot-${item.id}"></div>
+                                </div>
+                            </label>
+                        </div>
+                    `;
+                });
+            }
+
+            grid.innerHTML = html;
+
+            // Initialize all toggles
+            items.forEach(item => {
+                const checkbox = document.getElementById(`toggle-${item.id}`);
+                updateToggleUI(checkbox, `bg-${item.id}`, `dot-${item.id}`);
+            });
+        }
+
+        function toggleItemAvailability(id, checkbox) {
+            updateToggleUI(checkbox, `bg-${id}`, `dot-${id}`);
+            
+            // Visual feedback on card
+            const card = document.getElementById(`card-${id}`);
+            const img = document.getElementById(`img-${id}`);
+            
+            if (checkbox.checked) {
+                card.classList.add('border-primary', 'bg-green-50');
+                card.classList.remove('border-gray-200', 'bg-gray-50');
+                img.classList.remove('grayscale', 'opacity-50');
+            } else {
+                card.classList.remove('border-primary', 'bg-green-50');
+                card.classList.add('border-gray-200', 'bg-gray-50');
+                img.classList.add('grayscale', 'opacity-50');
+            }
+
+            // Save to store immediately
+            window.store.updateItemAvailability(id, checkbox.checked);
+            showSaveMessage();
+        }
+
+        function deleteItemAction(id) {
+            if (confirm("Are you sure you want to delete this item? This action cannot be undone.")) {
+                window.store.deleteItem(id);
+                // Real-time re-render
+                initAdmin();
+                showSaveMessage();
+            }
+        }
+
+        function saveRiceAndCurry() {
+            const data = {
+                date: new Date().toISOString().split('T')[0],
+                menuDescription: document.getElementById('rc-desc').value,
+                price: parseFloat(document.getElementById('rc-price').value),
+                image: document.getElementById('rc-image-data').value,
+                available: document.getElementById('rc-available').checked,
+                allowRequest: document.getElementById('rc-allow-request').checked
+            };
+            
+            window.store.updateRiceAndCurry(data);
+            showSaveMessage();
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        function updateToggleUI(checkbox, bgId, dotId) {
+            const bg = document.getElementById(bgId);
+            const dot = document.getElementById(dotId);
+            
+            if (checkbox.checked) {
+                bg.classList.remove('bg-gray-300', 'bg-gray-600');
+                bg.classList.add('bg-primary');
+                dot.classList.add('translate-x-[100%]');
+                if(bgId === 'rc-toggle-bg' || bgId === 'shop-toggle-bg') dot.classList.add('translate-x-6'); // specific width for large toggle
+            } else {
+                bg.classList.remove('bg-primary');
+                if(bgId === 'rc-toggle-bg' || bgId === 'shop-toggle-bg') {
+                    bg.classList.add('bg-gray-600');
+                    dot.classList.remove('translate-x-6');
+                } else {
+                    bg.classList.add('bg-gray-300');
+                    dot.classList.remove('translate-x-[100%]');
+                }
+            }
+        }
+
+        // ITEM MODAL LOGIC
+        function openItemModal(id = null) {
+            const modal = document.getElementById('item-modal');
+            const title = document.getElementById('modal-title');
+            
+            // Populate categories dropdown
+            const cats = window.store.getCategories().filter(c => c !== 'Rice and Curry');
+            document.getElementById('item-category').innerHTML = cats.map(c => `<option value="${c}">${c}</option>`).join('');
+            
+            // Clear form
+            document.getElementById('item-id').value = '';
+            document.getElementById('item-name').value = '';
+            document.getElementById('item-category').value = '';
+            document.getElementById('item-desc').value = '';
+            document.getElementById('item-price').value = '';
+            document.getElementById('item-old-price').value = '';
+            document.getElementById('item-special').checked = false;
+            document.getElementById('item-allow-request').checked = true;
+            document.getElementById('item-has-portions').checked = false;
+            document.getElementById('item-half-price').value = '';
+            document.getElementById('half-price-container').classList.add('hidden');
+            document.getElementById('item-image-data').value = '';
+            document.getElementById('item-preview').src = '';
+            document.getElementById('item-preview').classList.add('hidden');
+
+            if (id) {
+                // Edit Mode
+                title.textContent = 'Edit Item';
+                const item = window.store.getItems().find(i => i.id === id);
+                if(item) {
+                    document.getElementById('item-id').value = item.id;
+                    document.getElementById('item-name').value = item.name;
+                    document.getElementById('item-category').value = item.category;
+                    document.getElementById('item-desc').value = item.desc || '';
+                    document.getElementById('item-price').value = item.price;
+                    document.getElementById('item-old-price').value = item.originalPrice || '';
+                    document.getElementById('item-special').checked = item.isSpecialOffer || false;
+                    document.getElementById('item-allow-request').checked = item.allowRequest !== false;
+                    document.getElementById('item-has-portions').checked = item.hasPortions || false;
+                    document.getElementById('item-half-price').value = item.halfPrice || '';
+                    if(item.hasPortions) document.getElementById('half-price-container').classList.remove('hidden');
+                    
+                    document.getElementById('item-image-data').value = item.image;
+                    if(item.image) {
+                        document.getElementById('item-preview').src = item.image;
+                        document.getElementById('item-preview').classList.remove('hidden');
+                    }
+                }
+            } else {
+                // Add Mode
+                title.textContent = 'Add New Item';
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeItemModal() {
+            const modal = document.getElementById('item-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Image upload for modal
+        document.getElementById('item-image-upload').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    const base64Str = event.target.result;
+                    document.getElementById('item-image-data').value = base64Str;
+                    const preview = document.getElementById('item-preview');
+                    preview.src = base64Str;
+                    preview.classList.remove('hidden');
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        function saveItem() {
+            const id = document.getElementById('item-id').value;
+            const name = document.getElementById('item-name').value;
+            const category = document.getElementById('item-category').value;
+            const desc = document.getElementById('item-desc').value;
+            const price = parseFloat(document.getElementById('item-price').value);
+            const originalPriceVal = document.getElementById('item-old-price').value;
+            const originalPrice = originalPriceVal ? parseFloat(originalPriceVal) : null;
+            const isSpecialOffer = document.getElementById('item-special').checked;
+            const allowRequest = document.getElementById('item-allow-request').checked;
+            const hasPortions = document.getElementById('item-has-portions').checked;
+            const halfPriceVal = document.getElementById('item-half-price').value;
+            const halfPrice = halfPriceVal ? parseFloat(halfPriceVal) : null;
+            let image = document.getElementById('item-image-data').value;
+            
+            if(!name || !price) {
+                alert("Please fill name and price");
+                return;
+            }
+
+            if(!image) {
+                 // default placeholder
+                 image = "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80";
+            }
+
+            const data = { name, category, desc, price, originalPrice, image, isSpecialOffer, hasPortions, halfPrice, allowRequest };
+
+            if(id) {
+                window.store.updateItem(id, data);
+            } else {
+                window.store.addItem(data);
+            }
+
+            closeItemModal();
+            showSaveMessage();
+            
+            // Re-render
+            initAdmin();
+        }
+
+        let msgTimeout;
+        function showSaveMessage() {
+            const msg = document.getElementById('save-msg');
+            msg.classList.remove('hidden');
+            clearTimeout(msgTimeout);
+            msgTimeout = setTimeout(() => {
+                msg.classList.add('hidden');
+            }, 3000);
+        }
+
+        function addNewCategory() {
+            const nameInput = document.getElementById('new-category-name');
+            const name = nameInput.value.trim();
+            if (!name) return;
+            
+            if (window.store.addCategory(name)) {
+                nameInput.value = '';
+                showSaveMessage();
+                initAdmin(); // Refresh admin to show new category in dropdown
+            } else {
+                alert('Category already exists!');
+            }
+        }
+    </script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>AOS.init({ once: true, offset: 50, duration: 600 });</script>
+    <style>
+        .toggle-dot { transition: transform 0.2s cubic-bezier(0.4, 0.0, 0.2, 1); }
+    </style>
+</body>
+</html>

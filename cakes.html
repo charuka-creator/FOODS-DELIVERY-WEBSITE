@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cakes & Sweets | Green Hut - Food Cabin</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#10b981', 
+                        secondary: '#047857', 
+                        dark: '#111827',
+                        light: '#1f2937', /* Using slightly different theme for cake page */
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        .cake-header {
+            background-image: url('https://images.unsplash.com/photo-1519869325930-281384150729?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+        }
+        .cherry-gradient {
+            background: linear-gradient(135deg, #f43f5e, #e11d48);
+        }
+        .gold-gradient {
+            background: linear-gradient(135deg, #fbbf24, #d97706);
+        }
+    </style>
+</head>
+<body class="bg-amber-50 antialiased text-gray-800 font-sans">
+    
+    <div id="loader">
+        <div class="relative flex flex-col items-center max-w-sm mx-auto p-6 rounded-3xl bg-dark/50 backdrop-blur-md border border-white/10 shadow-2xl">
+            <!-- Animated Logo -->
+            <div class="w-24 h-24 sm:w-32 sm:h-32 mb-8 relative">
+                <div class="absolute inset-0 bg-primary rounded-full animate-ping opacity-20"></div>
+                <div class="absolute inset-0 bg-gradient-to-tr from-primary to-emerald-300 rounded-full animate-pulse blur-xl opacity-40"></div>
+                <!-- Bouncing logo -->
+                <img src="images/logo.png" alt="Green Hut" class="w-full h-full object-contain relative z-10 animate-bounce cursor-pointer hover:scale-110 transition-transform drop-shadow-[0_0_15px_rgba(16,185,129,0.5)]">
+            </div>
+            
+            <h2 class="text-3xl sm:text-4xl font-display font-bold text-white tracking-widest overflow-hidden whitespace-nowrap border-r-4 border-primary pr-2 animate-typing">
+                GREEN HUT
+            </h2>
+            <p class="text-primary mt-3 text-sm tracking-[0.2em] font-medium uppercase animate-fadeUp opacity-0" style="animation-delay: 1.2s; animation-fill-mode: forwards;">
+                Food Cabin
+            </p>
+            
+            <div class="w-48 h-1 bg-gray-800 rounded-full mt-8 overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-primary to-emerald-300 rounded-full animate-loadingBar"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="relative pt-32 pb-24 cake-header flex items-center justify-center text-center overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-b from-black/80 via-black/50 to-amber-50"></div>
+        
+        <div class="relative z-10 max-w-4xl mx-auto px-4 fade-in">
+            <span class="inline-block py-1.5 px-4 mb-6 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs font-bold tracking-widest uppercase backdrop-blur-sm" data-aos="fade-down" data-aos-duration="800" data-i18n="cakes.subtitle">
+                Sweet Treats & Celebrations
+            </span>
+            <h1 class="text-4xl sm:text-5xl md:text-7xl font-display font-extrabold text-white mb-6 leading-tight drop-shadow-xl break-words" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+                <span data-i18n="cakes.title1">Cakes & </span><span class="text-transparent bg-clip-text cherry-gradient italic font-black" data-i18n="cakes.title2">Sweets</span>
+            </h1>
+            <p class="text-lg md:text-2xl text-amber-100/90 font-light mb-10 max-w-2xl mx-auto" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="400" data-i18n="cakes.desc">
+                Pre-order our delicious Birthday Cakes, party treats, and traditional Avurudu Sweets for your special occasions.
+            </p>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 -mt-10 relative z-20">
+        <!-- Filters -->
+        <div class="flex flex-wrap gap-2 justify-center mb-16 bg-white p-4 rounded-3xl shadow-lg border border-rose-50" id="category-filters" data-aos="fade-up" data-aos-duration="800">
+            <!-- Injected via JS -->
+        </div>
+
+        <!-- Dynamic Menu Grid -->
+        <div id="cake-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+            <!-- Items injected via JS -->
+        </div>
+    </main>
+
+    <script src="js/store.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const allowedCats = ["Birthday Cakes", "Other Cakes", "Sweets", "Awurudu Kewili"];
+            let activeCategory = "Birthday Cakes";
+            
+            // Check if URL has category param, else default to 'Birthday Cakes'
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('cat') && allowedCats.includes(urlParams.get('cat'))) {
+                activeCategory = urlParams.get('cat');
+            }
+
+            const filtersContainer = document.getElementById('category-filters');
+            
+            allowedCats.forEach(cat => {
+                let icon = '';
+                if(cat === 'Birthday Cakes') icon = '🎂';
+                else if(cat === 'Other Cakes') icon = '🍰';
+                else if(cat === 'Sweets') icon = '🍬';
+                else if(cat === 'Awurudu Kewili') icon = '🥮';
+                
+                filtersContainer.innerHTML += `
+                    <button onclick="renderCakes('${cat}')" class="filter-btn px-6 py-3 rounded-2xl font-bold transition-all duration-300 text-sm flex items-center gap-2 " data-cat="${cat}">
+                        <span class="text-xl">${icon}</span> ${cat}
+                    </button>
+                `;
+            });
+
+            renderCakes(activeCategory);
+        });
+
+        function renderCakes(category) {
+            // Update active state of buttons
+            document.querySelectorAll('#category-filters .filter-btn').forEach(btn => {
+                if(btn.getAttribute('data-cat') === category) {
+                    btn.classList.add('bg-rose-500', 'text-white', 'shadow-rose-500/40', 'shadow-lg', 'transform', '-translate-y-1');
+                    btn.classList.remove('bg-gray-50', 'text-gray-600', 'hover:bg-gray-100');
+                } else {
+                    btn.classList.remove('bg-rose-500', 'text-white', 'shadow-rose-500/40', 'shadow-lg', 'transform', '-translate-y-1');
+                    btn.classList.add('bg-gray-50', 'text-gray-600', 'hover:bg-gray-100');
+                }
+            });
+
+            const grid = document.getElementById('cake-grid');
+            let items = window.store.getItems().filter(item => item.category === category);
+            
+            if(!window.store.getShopStatus()) {
+                items.forEach(i => { i.available = false; i.allowRequest = false; });
+            } else {
+                items.forEach(i => { if(i.allowRequest === undefined) i.allowRequest = true; });
+            }
+            
+            let html = '';
+
+            items.forEach((item, index) => {
+                const allowReq = item.allowRequest !== false;
+                const badge = item.available ? '' : `<div class="absolute top-4 right-4 bg-gray-800 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide z-10 shadow-md">${t('item.unavailable')}</div>`;
+                
+                // For cakes, allow half price portions via UI just like food items
+                const btnClass = item.available ? 'bg-rose-500 hover:bg-rose-600 text-white btn-add-animated shadow-md hover:shadow-xl' : 
+                                 (allowReq ? 'bg-yellow-500 hover:bg-yellow-600 text-white shadow-md hover:shadow-xl' : 'bg-gray-200 text-gray-400 cursor-not-allowed');
+                const onclick = item.available ? `onclick="addToCartWithToast('${item.id}', '${item.name.replace(/'/g, "\\'")}', ${item.price}, '${item.image}')"` : 
+                                (allowReq ? `onclick="addToCartWithToast('${item.id}', '${item.name.replace(/'/g, "\\'")}', ${item.price}, '${item.image}', null, true)"` : 'disabled');
+                
+                const buttonText = item.available ? t('item.preorder') : (allowReq ? (t('item.request') || 'Request') : t('item.unavailable'));
+                const btnIcon = (item.available || allowReq) ? '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>' : '';
+
+                let actionArea = '';
+                if (item.hasPortions) {
+                    actionArea = `
+                        <div class="flex items-center gap-1 w-full mt-2">
+                            <button ${allowReq || item.available ? `onclick="openPortionModal('${item.id}', '${item.name.replace(/'/g, "\\'")}', ${item.price}, ${item.halfPrice}, '${item.image}', '1KG', '500g', ${!item.available})"` : 'disabled'} class="w-full px-4 py-3 rounded-xl font-display font-black tracking-widest uppercase transition-all duration-300 text-xs flex justify-center items-center gap-1 ${btnClass}">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
+                                ${item.available ? t('item.select_size') : (allowReq ? (t('item.request') || 'Request') : t('item.unavailable'))}
+                            </button>
+                        </div>
+                    `;
+                } else {
+                    actionArea = `
+                        <div class="w-full flex items-center justify-between mt-2">
+                            <span class="text-2xl font-bold text-rose-600">${t('word.rs')} ${item.price}</span>
+                            <button ${onclick} class="px-5 py-2.5 rounded-xl font-display font-black tracking-widest uppercase transition-all duration-300 text-xs flex justify-center items-center gap-2 ${btnClass}">
+                                ${btnIcon}
+                                ${buttonText}
+                            </button>
+                        </div>
+                    `;
+                }
+
+                html += `
+                    <div data-aos="fade-up" data-aos-delay="${index * 50 % 300}" class="bg-white rounded-[2rem] overflow-hidden shadow-sm transition-all duration-300 group border-4 border-white hover:border-rose-100 flex flex-col relative hover-lift">
+                        ${badge}
+                        <div class="h-56 overflow-hidden relative shrink-0 p-2">
+                            <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover rounded-[1.5rem] transform group-hover:scale-105 transition-transform duration-700 ${!item.available ? 'grayscale opacity-70' : ''}">
+                        </div>
+                        <div class="p-5 flex-1 flex flex-col bg-amber-50/10">
+                            <h3 class="text-xl sm:text-2xl font-display font-bold text-gray-800 mb-1 sm:mb-2 line-clamp-2" title="${item.name}">${item.name}</h3>
+                            ${item.desc ? `<p class="text-xs sm:text-sm text-gray-500 mb-4 line-clamp-3">${item.desc}</p>` : '<div class="mb-4"></div>'}
+                            
+                            <div class="mt-auto pt-4 border-t border-rose-100/50">
+                                ${actionArea}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            if (html === '') {
+                html = `
+                    <div class="col-span-full py-24 text-center text-gray-400 bg-white rounded-3xl border border-dashed border-gray-200">
+                        <div class="text-5xl mb-4">🧁</div>
+                        <p class="text-2xl font-display font-bold text-gray-500">No sweet treats added yet.</p>
+                        <p class="mt-2 text-gray-400">Please check back later or add some from the admin panel.</p>
+                    </div>
+                `;
+            }
+
+            grid.innerHTML = html;
+            
+            setTimeout(() => {
+                if(window.AOS) AOS.refresh();
+            }, 50);
+        }
+    </script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>AOS.init({ once: true, offset: 50, duration: 500 });</script>
+</body>
+</html>

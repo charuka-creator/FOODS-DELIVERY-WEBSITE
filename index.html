@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Green Hut - Food Cabin | Authentic Sri Lankan Taste</title>
+    <meta name="description"
+        content="Green Hut Food Cabin offers amazing authentic Sri Lankan food. Order your favorites today!">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#10b981', // emerald-500
+                        secondary: '#047857', // emerald-700
+                        dark: '#111827',
+                        light: '#f9fafb',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    </script>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+
+<body class="bg-light antialiased text-gray-800">
+
+    <div id="loader">
+        <div class="relative flex flex-col items-center max-w-sm mx-auto p-6 rounded-3xl bg-dark/50 backdrop-blur-md border border-white/10 shadow-2xl">
+            <!-- Animated Logo -->
+            <div class="w-24 h-24 sm:w-32 sm:h-32 mb-8 relative">
+                <div class="absolute inset-0 bg-primary rounded-full animate-ping opacity-20"></div>
+                <div class="absolute inset-0 bg-gradient-to-tr from-primary to-emerald-300 rounded-full animate-pulse blur-xl opacity-40"></div>
+                <!-- Bouncing logo -->
+                <img src="images/logo.png" alt="Green Hut" class="w-full h-full object-contain relative z-10 animate-bounce cursor-pointer hover:scale-110 transition-transform drop-shadow-[0_0_15px_rgba(16,185,129,0.5)]">
+            </div>
+            
+            <!-- Animated Text -->
+            <h2 class="text-3xl sm:text-4xl font-display font-bold text-white tracking-widest overflow-hidden whitespace-nowrap border-r-4 border-primary pr-2 animate-typing">
+                GREEN HUT
+            </h2>
+            <p class="text-primary mt-3 text-sm tracking-[0.2em] font-medium uppercase animate-fadeUp opacity-0" style="animation-delay: 1.2s; animation-fill-mode: forwards;">
+                Food Cabin
+            </p>
+            
+            <!-- Loading Progress Bar -->
+            <div class="w-48 h-1 bg-gray-800 rounded-full mt-8 overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-primary to-emerald-300 rounded-full animate-loadingBar"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="relative h-[85vh] flex items-center justify-center overflow-hidden">
+        <!-- Background Image with Overlay -->
+        <div class="absolute inset-0 w-full h-full">
+            <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80"
+                alt="Delicious Food Background" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-r from-gray-900/90 to-gray-900/40"></div>
+        </div>
+
+        <!-- Content -->
+        <div class="relative z-10 text-center px-4 max-w-4xl mx-auto fade-in">
+            <span
+                class="inline-block py-1 px-3 rounded-full bg-primary/20 text-primary border border-primary/30 text-sm font-semibold tracking-wider uppercase mb-6 backdrop-blur-sm"
+                data-aos="fade-down" data-aos-duration="800" data-i18n="home.subtitle">
+                Taste the Tradition
+            </span>
+            <h1 class="text-4xl sm:text-5xl md:text-7xl font-display font-extrabold text-white mb-6 leading-tight break-words"
+                data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+                <span data-i18n="home.title_1">Authentic </span><span class="text-gradient italic font-black" data-i18n="home.title_2">Sri Lankan </span><span data-i18n="home.title_3">Flavors.</span>
+            </h1>
+            <p class="text-lg md:text-xl text-gray-300 font-light mb-10 max-w-2xl mx-auto" data-aos="fade-up"
+                data-aos-duration="1000" data-aos-delay="400" data-i18n="home.desc">
+                From sizzling Kottu to rich Rice and Curry. Experience the ultimate comfort food right here at Green
+                Hut.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center" data-aos="zoom-in" data-aos-duration="800"
+                data-aos-delay="600">
+                <a href="menu.html"
+                    class="px-8 py-4 bg-primary hover:bg-secondary text-white rounded-full font-bold text-lg transition-all duration-300 transform hover:-translate-y-1 hover:shadow-[0_10px_40px_-10px_rgba(16,185,129,0.8)] animate-pulse-ring" data-i18n="home.explore">
+                    Explore Menu
+                </a>
+                <a href="#rice-curry-section"
+                    class="px-8 py-4 bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 text-white rounded-full font-bold text-lg transition-all duration-300 hover:scale-105" data-i18n="home.specialBtn">
+                    Today's Special
+                </a>
+            </div>
+        </div>
+
+        <!-- Decorative Wave -->
+        <div class="absolute bottom-0 w-full">
+            <svg viewBox="0 0 1440 120" class="w-full h-auto text-light fill-current" preserveAspectRatio="none">
+                <path
+                    d="M0,64L80,69.3C160,75,320,85,480,80C640,75,800,53,960,48C1120,43,1280,53,1360,58.7L1440,64L1440,120L1360,120C1280,120,1120,120,960,120C800,120,640,120,480,120C320,120,160,120,80,120L0,120Z">
+                </path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Daily Rice and Curry Highlight Section -->
+    <section id="rice-curry-section" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div id="rice-curry-container"
+            class="bg-white rounded-3xl shadow-xl overflow-hidden glass border-0 flex flex-col md:flex-row transform transition-all hover:shadow-2xl opacity-0 translate-y-8"
+            style="transition: all 0.6s ease-out;">
+            <!-- JS Will Inject Rice & Curry Here -->
+        </div>
+    </section>
+
+    <!-- Special Offers Section -->
+    <section id="special-offers-section" class="py-12 bg-white hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center gap-4 mb-10" data-aos="fade-right">
+                <div class="h-10 w-2 bg-red-500 rounded-full"></div>
+                <h2 class="text-3xl md:text-5xl font-display font-bold text-gray-900"><span data-i18n="home.specialTitle1">Special </span><span
+                        class="text-red-500 italic" data-i18n="home.specialTitle2">Offers</span></h2>
+                <div class="ml-2 animate-pulse">
+                    <span
+                        class="bg-red-100 text-red-600 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Hot
+                        Deals</span>
+                </div>
+            </div>
+
+            <div id="special-offers-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- JS will inject specials here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Categories -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16" data-aos="fade-down">
+                <h2 class="text-3xl md:text-5xl font-display font-bold text-gray-900 mb-4"><span data-i18n="home.fav1">Our </span><span
+                        class="text-gradient italic" data-i18n="home.fav2">Favorites</span></h2>
+                <div class="w-24 h-1 bg-primary mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6" id="categories-grid">
+                <!-- Injected via JS -->
+            </div>
+
+            <div class="mt-16 text-center">
+                <a href="menu.html"
+                    class="inline-flex items-center gap-2 px-6 py-3 border-2 border-primary text-primary font-bold rounded-full hover:bg-primary hover:text-white transition-all duration-300" data-i18n="home.menu_view">
+                    View Full Menu
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <script src="js/store.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const isShopOpen = window.store.getShopStatus();
+            
+            // Render Today's Rice and Curry
+            const rcData = window.store.getRiceAndCurry();
+            let rcAllowRequest = rcData.allowRequest !== false;
+            
+            if(!isShopOpen) {
+                rcData.available = false;
+                rcAllowRequest = false;
+            }
+            
+            const rcContainer = document.getElementById('rice-curry-container');
+
+            setTimeout(() => {
+                rcContainer.style.opacity = '1';
+                rcContainer.style.transform = 'translateY(0)';
+            }, 300);
+
+            if (rcData.available) {
+                rcContainer.innerHTML = `
+                    <div class="md:w-1/2 relative h-64 md:h-auto overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent z-10 md:hidden"></div>
+                        <img src="${rcData.image}" alt="Rice and Curry" class="w-full h-full object-cover transform hover:scale-110 transition-transform duration-700 ease-in-out">
+                        <div class="absolute bottom-4 left-4 z-20 md:hidden text-white font-display font-bold text-2xl">Today's Special</div>
+                    </div>
+                    <div class="md:w-1/2 p-6 sm:p-8 md:p-12 flex flex-col justify-center">
+                        <div class="inline-block px-3 py-1 bg-red-100 text-red-600 font-bold text-xs uppercase tracking-wider rounded-full mb-4 w-fit">${t('home.specialMenu') || "Today's Special Menu"}</div>
+                        <h2 class="text-3xl md:text-4xl font-display font-bold text-gray-900 mb-4">${t('home.rcTitle') || "Green Hut Rice & Curry"}</h2>
+                        <p class="text-gray-600 mb-6 text-sm sm:text-base md:text-lg leading-relaxed border-l-4 border-primary pl-4">
+                            "${rcData.menuDescription}"
+                        </p>
+                        <div class="flex items-end gap-3 mb-8">
+                            <span class="text-3xl sm:text-4xl font-display font-bold text-primary">${t('word.rs')} ${rcData.price}</span>
+                        </div>
+                        <button onclick="addToCartWithToast('rc_special', 'Rice and Curry (Special)', ${rcData.price}, '${rcData.image}')" 
+                                class="w-full sm:w-auto px-6 py-3 sm:px-8 sm:py-4 bg-gray-900 text-white rounded-xl font-display font-black tracking-widest uppercase flex items-center justify-center gap-2 text-xs sm:text-sm btn-add-animated shadow-md hover:shadow-xl">
+                            <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                            ${t('home.addOrder') || "Add to Order"}
+                        </button>
+                    </div>
+                `;
+            } else {
+                let requestBtnHTML = '';
+                if (rcAllowRequest) {
+                     requestBtnHTML = `
+                        <button onclick="addToCartWithToast('rc_special', 'Rice and Curry (Special)', ${rcData.price}, '${rcData.image}', null, true)" 
+                                class="w-full sm:w-auto px-6 py-3 sm:px-8 sm:py-4 bg-yellow-500 hover:bg-yellow-600 text-white rounded-xl font-display font-black tracking-widest uppercase flex items-center justify-center gap-2 text-xs sm:text-sm btn-add-animated shadow-md hover:shadow-xl transition-colors">
+                            <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
+                            ${t('item.request') || "Request"}
+                        </button>`;
+                } else {
+                     requestBtnHTML = `
+                        <button disabled class="w-full sm:w-auto px-6 py-3 sm:px-8 sm:py-4 bg-gray-200 text-gray-400 rounded-xl font-display font-black tracking-widest uppercase flex items-center justify-center gap-2 text-xs sm:text-sm cursor-not-allowed">
+                            ${t('item.unavailable') || "Sold Out"}
+                        </button>`;
+                }
+                
+                rcContainer.innerHTML = `
+                    <div class="md:w-1/2 relative h-64 md:h-auto overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent z-10 md:hidden"></div>
+                        <img src="${rcData.image}" alt="Rice and Curry" class="w-full h-full object-cover transform hover:scale-110 transition-transform duration-700 ease-in-out grayscale">
+                        <div class="absolute top-4 right-4 bg-gray-800 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide z-20 shadow-md">${t('item.unavailable')}</div>
+                        <div class="absolute bottom-4 left-4 z-20 md:hidden text-white font-display font-bold text-2xl">Today's Special</div>
+                    </div>
+                    <div class="md:w-1/2 p-6 sm:p-8 md:p-12 flex flex-col justify-center">
+                        <div class="inline-block px-3 py-1 bg-yellow-100 text-yellow-600 font-bold text-xs uppercase tracking-wider rounded-full mb-4 w-fit">${t('home.specialMenu') || "Today's Special Menu"}</div>
+                        <h2 class="text-3xl md:text-4xl font-display font-bold text-gray-900 mb-4">${t('home.rcTitle') || "Green Hut Rice & Curry"}</h2>
+                        <p class="text-gray-600 mb-6 text-sm sm:text-base md:text-lg leading-relaxed border-l-4 border-yellow-500 pl-4">
+                            "${rcData.menuDescription}"
+                        </p>
+                        <div class="flex items-end gap-3 mb-8">
+                            <span class="text-3xl sm:text-4xl font-display font-bold text-gray-400 line-through">${t('word.rs')} ${rcData.price}</span>
+                        </div>
+                        ${requestBtnHTML}
+                    </div>
+                `;
+            }
+
+            // Render Special Offers
+            const allItems = window.store.getItems();
+            if(!isShopOpen) allItems.forEach(item => item.available = false);
+            const specialItems = allItems.filter(item => item.isSpecialOffer);
+
+            if (specialItems.length > 0) {
+                document.getElementById('special-offers-section').classList.remove('hidden');
+                const offersContainer = document.getElementById('special-offers-container');
+
+                offersContainer.innerHTML = specialItems.map((item, index) => {
+                    const allowReq = item.allowRequest !== false && isShopOpen;
+                    const badge = item.available ? '' : `<div class="absolute top-4 right-4 bg-gray-800 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide z-10 shadow-md">${t('item.unavailable')}</div>`;
+                    
+                    const onclick = item.available ? `onclick="addToCartWithToast('${item.id}', '${item.name.replace(/'/g, "\\'")}', ${item.price}, '${item.image}')"` : 
+                                    (allowReq ? `onclick="addToCartWithToast('${item.id}', '${item.name.replace(/'/g, "\\'")}', ${item.price}, '${item.image}', null, true)"` : 'disabled');
+                                    
+                    const btnClass = item.available ? 'bg-red-500 hover:bg-red-600 text-white btn-add-animated shadow-md hover:shadow-xl' : 
+                                     (allowReq ? 'bg-yellow-500 hover:bg-yellow-600 text-white shadow-md hover:shadow-xl' : 'bg-gray-200 text-gray-400 cursor-not-allowed');
+
+                    const btnText = item.available ? t('item.add') : 
+                                    (allowReq ? (t('item.request') || 'Request') : t('item.unavailable'));
+                    const btnIcon = (item.available || allowReq) ? '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>' : '';
+
+                    return `
+                    <div data-aos="fade-up" data-aos-delay="${index * 100}" class="bg-red-50/30 rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 group border border-red-100 flex flex-col relative hover-lift">
+                        ${badge}
+                        <div class="h-56 overflow-hidden relative">
+                            <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500 ${!item.available ? 'grayscale opacity-70' : ''}">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+                            <div class="absolute bottom-4 left-4 text-white">
+                                <div class="text-xs font-bold uppercase tracking-wider mb-1 text-red-300">${item.category}</div>
+                                <h3 class="text-2xl font-display font-bold">${item.name}</h3>
+                            </div>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col">
+                            ${item.desc ? `<p class="text-gray-600 mb-6 line-clamp-2">${item.desc}</p>` : '<p class="text-gray-400 italic mb-6 text-sm">Delicious special offer.</p>'}
+                            
+                            <div class="mt-auto flex items-center justify-between">
+                                <div class="flex flex-col">
+                                    ${item.originalPrice ? `<span class="text-sm text-gray-400 line-through">${t('word.rs')} ${item.originalPrice}</span>` : ''}
+                                    <span class="text-2xl font-bold text-red-500">${t('word.rs')} ${item.price}</span>
+                                </div>
+                                <button ${onclick} class="px-5 py-2.5 rounded-xl font-display font-black tracking-widest uppercase transition-all duration-200 flex items-center gap-2 text-xs ${btnClass}">
+                                    ${btnIcon}
+                                    ${btnText}
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `}).join('');
+            }
+
+            // Render Featured Categories dynamically based on items
+            const categoriesGrid = document.getElementById('categories-grid');
+            const popularCats = [
+                { name: 'Kottu', image: 'images/kottu.png', gradient: 'from-orange-500/80 to-red-600/80' },
+                { name: 'Fried Rice', image: 'images/fried_rice.png', gradient: 'from-amber-400/80 to-orange-500/80' },
+                { name: 'Short Eats', image: 'images/short_eats.png', gradient: 'from-emerald-500/80 to-teal-600/80' },
+                { name: 'Juice', image: 'images/juice.png', gradient: 'from-purple-500/80 to-pink-600/80' }
+            ];
+
+            categoriesGrid.innerHTML = popularCats.map((cat, index) => `
+                <a href="menu.html?cat=${encodeURIComponent(cat.name)}" data-aos="fade-up" data-aos-delay="${index * 150}" class="group relative h-48 sm:h-64 rounded-2xl overflow-hidden shadow-md block hover-lift">
+                    <img src="${cat.image}" alt="${cat.name}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out">
+                    <div class="absolute inset-0 bg-gradient-to-t ${cat.gradient} mix-blend-multiply opacity-60 group-hover:opacity-80 transition-opacity"></div>
+                    <div class="absolute inset-0 flex flex-col justify-end p-6">
+                        <h3 class="text-white font-display font-bold text-2xl group-hover:text-amber-100 transition-colors animate-float">${cat.name}</h3>
+                        <p class="text-white/80 text-sm opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300">Explore items &rarr;</p>
+                    </div>
+                </a>
+            `).join('');
+        });
+    </script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>AOS.init({ once: true, offset: 50, duration: 600 });</script>
+</body>
+
+</html>
